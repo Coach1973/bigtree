@@ -546,7 +546,7 @@ function buildSessions() {
         <div class="text-sm font-bold text-accent2 tracking-widest mb-1">第 ${n} 場</div>
         <div class="serif font-black text-3xl text-deep mb-1 flex items-center flex-wrap gap-2">
           <span>${d.label}</span>
-          ${d.role === 'lead' ? `<span class="inline-flex items-center text-sm font-bold px-3 py-1 rounded-full align-middle bg-deep text-white">大樹主講</span>` : (d.role === 'assist' ? `<span class="inline-flex items-center text-sm font-bold px-3 py-1 rounded-full align-middle border border-accentsoft text-inksoft">大樹協辦</span>` : '')}
+          ${(d.role === 'lead' || d.role === 'costage') ? `<span class="inline-flex items-center text-sm font-bold px-3 py-1 rounded-full align-middle bg-deep text-white">${d.role === 'lead' ? '大樹主講' : '大樹同台'}</span>` : ((d.role === 'assist' || d.role === 'host') ? `<span class="inline-flex items-center text-sm font-bold px-3 py-1 rounded-full align-middle border border-accentsoft text-inksoft">${d.role === 'host' ? '大樹主辦' : '大樹協辦'}</span>` : '')}
           ${d.location ? `<span class="chip inline-flex items-center text-sm font-bold px-3 py-1 rounded-full align-middle"><i class="fa-solid fa-location-dot mr-1"></i>${d.location}</span>` : ''}
         </div>
         <div class="text-inksoft text-base mb-4">${isTBD ? '時間確認後公告' : `${t.start}–${t.end}（共${t.hours}小時）`}</div>
